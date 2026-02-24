@@ -21,7 +21,7 @@ namespace AWS.SMTP.CredentialGenerator
                 Interval = 1000
             };
             this.m_ClipboardTimer.Tick += ClipboardTimer_Tick;
-            this.linkLabel1.Links.Add(0, 32, "https://awscredgen.codeplex.com");
+            this.linkLabel1.Links.Add(0, 56, "http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html");
         }
 
         void ClipboardTimer_Tick(object sender, EventArgs e)
@@ -65,11 +65,21 @@ namespace AWS.SMTP.CredentialGenerator
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(this.txtSecretKey.Text))
+            {
+                MessageBox.Show("Please enter a valid AWS Secret Key.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             this.txtPassword.Text = keygen.GenerateCredentials(this.txtSecretKey.Text);
         }
 
         private void btnCopy_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(this.txtPassword.Text))
+            {
+                MessageBox.Show("Please generate a password first.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             Clipboard.SetText(this.txtPassword.Text);
             this.m_ClipboardTimer.Start();
             this.lblClipboardCountdown.Text = "30";
@@ -77,6 +87,7 @@ namespace AWS.SMTP.CredentialGenerator
 
         private void keygen_FormClosing(object sender, FormClosingEventArgs e)
         {
+            this.m_ClipboardTimer?.Dispose();
             Clipboard.Clear();
         }
 

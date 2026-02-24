@@ -125,7 +125,7 @@
             this.linkLabel1.Size = new System.Drawing.Size(170, 13);
             this.linkLabel1.TabIndex = 8;
             this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "https://awscredgen.codeplex.com";
+            this.linkLabel1.Text = "http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html";
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
             // keygen
