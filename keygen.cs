@@ -11,7 +11,7 @@ namespace AWS.SMTP.CredentialGenerator
         private static byte VERSION = 0x02; // Version number. Do not modify.
         private static byte[] MESSAGE; // Used to generate the HMAC signature. Do not modify.
 
-        private Timer m_ClipboardTimer;
+        private readonly Timer m_ClipboardTimer;
 
         public keygen()
         {
@@ -24,7 +24,7 @@ namespace AWS.SMTP.CredentialGenerator
             this.linkLabel1.Links.Add(0, 56, "http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html");
         }
 
-        void ClipboardTimer_Tick(object sender, EventArgs e)
+        void ClipboardTimer_Tick(object? sender, EventArgs e)
         {
             int count = Convert.ToInt32(this.lblClipboardCountdown.Text);
 
@@ -93,7 +93,7 @@ namespace AWS.SMTP.CredentialGenerator
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(e.Link.LinkData.ToString());
+            System.Diagnostics.Process.Start(e.Link?.LinkData?.ToString() ?? string.Empty);
         }
     }
 }
