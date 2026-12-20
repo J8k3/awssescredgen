@@ -4,10 +4,12 @@ Read the workspace root `AGENTS.md` first, including its C#/.NET section. This f
 
 ## What this is
 
-A small Windows Forms utility (2014) that converts an IAM user's secret access key into an Amazon SES SMTP password. One form, `KeyGenForm`, with the derivation in `KeyGenForm.GenerateCredentials`. It does not store or send the key anywhere.
+A small Windows Forms utility (2014) that converts an IAM user's secret access key into an Amazon SES SMTP password. One form, `KeyGenForm` (secret key, Region, password), with the derivation in `SmtpPassword.Derive`, which has no UI code. It does not store or send the key anywhere.
 
 - Project: `AWS.SMTP.CredentialGenerator.csproj` (SDK-style, `net10.0-windows`, `UseWindowsForms`, nullable enabled), solution `AWS.SMTP.CredentialGenerator.sln`. No NuGet dependencies.
-- The algorithm is the original version 2 derivation: HMAC-SHA256 of `SendRawEmail` keyed by the secret, prefixed with `0x02`, base64. The SES Developer Guide now documents a different, region-specific version 4 derivation (SigV4-style key chain over date `11111111`, the region, `ses`, `aws4_request`, then `SendRawEmail`, prefixed with `0x04`): https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html. Whether SES still accepts version 2 passwords is unverified. Before changing the algorithm, check it against that page and a live SMTP login, not from memory.
+- The algorithm is the version 4 derivation from the SES Developer Guide (https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html): an HMAC-SHA256 key chain over date `11111111`, the Region, `ses`, `aws4_request`, then `SendRawEmail`, prefixed with `0x04` and base64-encoded. Passwords are Region-specific. Until 2026-12-20 the tool produced the old version 2 password (one HMAC of `SendRawEmail`, prefix `0x02`), which the guide no longer documents.
+- Verified 2026-12-20: `SmtpPassword.Derive` gives the same output as the guide's Python reference for the guide's example key in us-east-1, us-west-2 and eu-west-1 (compiled on macOS in a scratch console project). Not verified with a live SMTP login. If you change the algorithm, compare it against that page again, not from memory.
+- The Region list in the form is the guide's list of Regions with an SMTP endpoint; the box is editable for Regions not listed.
 - Never commit a real access key or secret, even in a test.
 
 ## Building

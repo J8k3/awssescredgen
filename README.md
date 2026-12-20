@@ -33,7 +33,7 @@ Not quite. Your SES Access Key is used as the username; however, the related Sec
 
 ## What credentials do I use to authenticate to SES?
 
-Your IAM user's Access Key will be the username, and the password is a signing hash for sending RAW email messages that is derived from your IAM user's Secret Key.
+Your IAM user's Access Key will be the username, and the password is a signing hash for sending RAW email messages that is derived from your IAM user's Secret Key. The password is specific to the AWS Region you send from, so pick that Region in the tool; you need a separate password for each Region. The tool uses the version 4 algorithm documented in the [SES Developer Guide](https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html).
 
 ## Can't I just get my SMTP credentials from the AWS console?
 
@@ -45,4 +45,4 @@ The `SendEmail` permission enables a user to provide input via the API that will
 
 ---
 
-**Modern Note (2026):** While this utility remains useful for manual credential conversion, the [AWS SES Console](http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html) now includes a "Create SMTP Credentials" button that automates this derivation for new users.
+**Modern Note (2026):** While this utility remains useful for manual credential conversion, the [AWS SES Console](https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html) now includes a "Create SMTP Credentials" button that automates this derivation for new users.
