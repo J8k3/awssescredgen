@@ -38,6 +38,8 @@
             this.btnCopy = new System.Windows.Forms.Button();
             this.lblClipboardCountdown = new System.Windows.Forms.Label();
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.lblRegion = new System.Windows.Forms.Label();
+            this.cboRegion = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             // 
             // label1
@@ -47,7 +49,26 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(435, 38);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Enter the AWS secret key associated with your IAM user for which you want to generate the SMTP password.";
+            this.label1.Text = "Enter the AWS secret key of the IAM user, and the AWS Region you will send email from. SMTP passwords are specific to a Region.";
+            // 
+            // lblRegion
+            // 
+            this.lblRegion.AutoSize = true;
+            this.lblRegion.Location = new System.Drawing.Point(30, 88);
+            this.lblRegion.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblRegion.Name = "lblRegion";
+            this.lblRegion.Size = new System.Drawing.Size(47, 15);
+            this.lblRegion.TabIndex = 9;
+            this.lblRegion.Text = "Region:";
+            // 
+            // cboRegion
+            // 
+            this.cboRegion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
+            this.cboRegion.Location = new System.Drawing.Point(86, 84);
+            this.cboRegion.Margin = new System.Windows.Forms.Padding(2);
+            this.cboRegion.Name = "cboRegion";
+            this.cboRegion.Size = new System.Drawing.Size(200, 23);
+            this.cboRegion.TabIndex = 4;
             // 
             // btnGenerate
             // 
@@ -126,7 +147,7 @@
             this.linkLabel1.Size = new System.Drawing.Size(427, 15);
             this.linkLabel1.TabIndex = 8;
             this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html";
+            this.linkLabel1.Text = "https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html";
             this.linkLabel1.LinkClicked += this.linkLabel1_LinkClicked;
             // 
             // KeyGenForm
@@ -134,6 +155,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(456, 202);
+            this.Controls.Add(this.cboRegion);
+            this.Controls.Add(this.lblRegion);
             this.Controls.Add(this.linkLabel1);
             this.Controls.Add(this.lblClipboardCountdown);
             this.Controls.Add(this.btnCopy);
@@ -165,6 +188,8 @@
         private System.Windows.Forms.Button btnCopy;
         private System.Windows.Forms.Label lblClipboardCountdown;
         private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Label lblRegion;
+        private System.Windows.Forms.ComboBox cboRegion;
     }
 }
 
