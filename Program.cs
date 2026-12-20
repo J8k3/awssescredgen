@@ -13,7 +13,7 @@ namespace AWS.SMTP.CredentialGenerator
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new keygen());
+            Application.Run(new KeyGenForm());
         }
     }
 }

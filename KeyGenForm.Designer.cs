@@ -1,6 +1,6 @@
 ﻿namespace AWS.SMTP.CredentialGenerator
 {
-    partial class keygen
+    partial class KeyGenForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(keygen));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(KeyGenForm));
             this.label1 = new System.Windows.Forms.Label();
             this.btnGenerate = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -129,7 +129,7 @@
             this.linkLabel1.Text = "http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html";
             this.linkLabel1.LinkClicked += this.linkLabel1_LinkClicked;
             // 
-            // keygen
+            // KeyGenForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -146,9 +146,9 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
-            this.Name = "keygen";
+            this.Name = "KeyGenForm";
             this.Text = "AWS SMTP Password Generator";
-            this.FormClosing += this.keygen_FormClosing;
+            this.FormClosing += this.KeyGenForm_FormClosing;
             this.ResumeLayout(false);
             this.PerformLayout();
 
