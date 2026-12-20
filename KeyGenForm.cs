@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace AWS.SMTP.CredentialGenerator
 {
-    public partial class keygen : Form
+    public partial class KeyGenForm : Form
     {
         //http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html#smtp-credentials-convert
 
@@ -13,7 +13,7 @@ namespace AWS.SMTP.CredentialGenerator
 
         private readonly Timer m_ClipboardTimer;
 
-        public keygen()
+        public KeyGenForm()
         {
             InitializeComponent();
             this.m_ClipboardTimer = new Timer()
@@ -40,9 +40,9 @@ namespace AWS.SMTP.CredentialGenerator
             }
         }
 
-        static keygen()
+        static KeyGenForm()
         {
-            keygen.MESSAGE = System.Text.Encoding.ASCII.GetBytes("SendRawEmail");
+            KeyGenForm.MESSAGE = System.Text.Encoding.ASCII.GetBytes("SendRawEmail");
         }
 
         public static string GenerateCredentials(string awsSecretKey)
@@ -52,7 +52,7 @@ namespace AWS.SMTP.CredentialGenerator
             // Create an HMAC-SHA256 key from the raw bytes of the AWS secret access key.
             HMACSHA256 secretKey = new HMACSHA256(bytes);
 
-            byte[] rawSignature = secretKey.ComputeHash(keygen.MESSAGE);
+            byte[] rawSignature = secretKey.ComputeHash(KeyGenForm.MESSAGE);
 
             // Prepend the version number to the signature.
             byte[] rawSignatureWithVersion = new byte[rawSignature.Length + 1];
@@ -70,7 +70,7 @@ namespace AWS.SMTP.CredentialGenerator
                 MessageBox.Show("Please enter a valid AWS Secret Key.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            this.txtPassword.Text = keygen.GenerateCredentials(this.txtSecretKey.Text);
+            this.txtPassword.Text = KeyGenForm.GenerateCredentials(this.txtSecretKey.Text);
         }
 
         private void btnCopy_Click(object sender, EventArgs e)
@@ -85,7 +85,7 @@ namespace AWS.SMTP.CredentialGenerator
             this.lblClipboardCountdown.Text = "30";
         }
 
-        private void keygen_FormClosing(object sender, FormClosingEventArgs e)
+        private void KeyGenForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             this.m_ClipboardTimer?.Dispose();
             Clipboard.Clear();
